@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📊 Stock Market Forecast</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #c9d6ff, #e2e2e2);
+      color: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 2rem 3rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.15);
+      width: 480px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: none;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #0078d4;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      background: #005fa3;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #1d3557;
+    }
+
+    .sentiment {
+      font-size: 14px;
+      color: #555;
+      margin-top: 5px;
+    }
+
+    .bar-container {
+      margin: 10px auto;
+      width: 80%;
+      height: 18px;
+      background: #eee;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ef476f, #06d6a0);
+      width: 0%;
+      transition: width 0.8s ease-in-out;
+    }
+
+    .history {
+      margin-top: 20px;
+      font-size: 14px;
+      text-align: left;
+      max-height: 120px;
+      overflow-y: auto;
+      background: #fafafa;
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid #eee;
+    }
+
+    .history p {
+      margin: 4px 0;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Stock Market Forecast</h1>
+    <form action="/predict" method="post">
+      <textarea name="news_text" placeholder="Enter today's market news..." required>{{ news_input or '' }}</textarea>
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+      <div class="result">{{ prediction }}</div>
+      <div class="sentiment">Sentiment Score: {{ sentiment }}</div>
+    
+
+    {% endif %}
+
+    {% if history %}
+      <div class="history">
+        <strong>🕓 Recent Predictions</strong>
+        {% for item in history %}
+          <p>→ {{ item }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
